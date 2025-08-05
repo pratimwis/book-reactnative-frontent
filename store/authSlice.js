@@ -2,6 +2,7 @@ import { create } from 'zustand';
 import Cookies from 'js-cookie';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Alert } from 'react-native';
+import { API_URL } from '@/constants/api';
 
 export const userAuthStore = create((set) => ({
   user: null,
@@ -11,7 +12,7 @@ export const userAuthStore = create((set) => ({
   register: async (registerData) => {
     set({ isLoading: true });
     try {
-      const response = await fetch('http://localhost:8001/api/auth/signup', {
+      const response = await fetch(`${API_URL}/auth/signup`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -45,7 +46,7 @@ export const userAuthStore = create((set) => ({
   login: async (loginData) => {
     set({ isLoading: true });
     try {
-      const response = await fetch('http://localhost:8001/api/auth/signin', {
+      const response = await fetch(`${API_URL}/auth/signin`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
